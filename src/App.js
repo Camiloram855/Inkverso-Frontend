@@ -1,25 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Catalogo from './components/Catalogo';
+import Carrito from './pages/Carrito';
+import Checkout from './pages/Checkout';
+import './index.css'; 
+import DetalleLibro from './components/DetalleLibro';
+import ContenidoLibro from "./components/ContenidoLibro";
+import { CarritoProvider } from './context/CarritoContext';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <CarritoProvider> {/* ✅ ENVOLVER TODA LA APP */}
+      <Router>
+        <Routes>
+          <Route path="/" element={<Catalogo />} />
+          <Route path="/carrito" element={<Carrito />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/detalle/:id" element={<ContenidoLibro />} />
+          
+
+        </Routes>
+      </Router>
+    </CarritoProvider>
   );
 }
 
 export default App;
+
+
+
+
