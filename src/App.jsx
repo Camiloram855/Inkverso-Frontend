@@ -3,6 +3,11 @@ import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import Catalogo from "./components/Catalogo";
 import Carrito from "./pages/Carrito";
 import Checkout from "./pages/Checkout";
+import CarritoPage from "./pages/CarritoPage";
+
+
+
+
 
 function App() {
   return (
@@ -26,6 +31,9 @@ function App() {
             <Route path="/catalogo" element={<Catalogo />} />
             <Route path="/carrito" element={<Carrito />} />
             <Route path="/checkout" element={<Checkout />} />
+            <Route path="/carrito" element={<CarritoPage />} />
+            
+            
           </Routes>
         </main>
 

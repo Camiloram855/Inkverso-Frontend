@@ -3,16 +3,24 @@ import { useNavigate } from "react-router-dom";
 import LibroCard from "./LibroCard";
 import LibroForm from "./LibroForm";
 import LibroTabla from "./LibroTabla";
-
-
+import DetalleLibro from "./DetalleLibro";
+import Header from "./Header";
 
 const Catalogo = () => {
   const [libros, setLibros] = useState([]);
   const [busqueda, setBusqueda] = useState("");
   const [libroEnEdicion, setLibroEnEdicion] = useState(null);
+  const [libroSeleccionado, setLibroSeleccionado] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
+    // Verificar si el usuario ha iniciado sesión
+    const usuario = localStorage.getItem("usuario");
+    if (!usuario) {
+      navigate("/login");
+      return; // Detener ejecución del efecto
+    }
+
     obtenerLibros();
   }, []);
 
@@ -29,7 +37,8 @@ const Catalogo = () => {
 
   return (
     <div className="catalogo" style={{ padding: "20px" }}>
-      {/* Encabezado y botón */}
+      <Header />
+
       <div
         style={{
           display: "flex",
@@ -41,23 +50,8 @@ const Catalogo = () => {
         }}
       >
         <h2 style={{ fontSize: "24px", fontWeight: "bold" }}>📚 Catálogo de Libros</h2>
-        <button
-          onClick={() => navigate("/carrito")}
-          style={{
-            backgroundColor: "#2563eb",
-            color: "#fff",
-            border: "none",
-            padding: "10px 16px",
-            borderRadius: "6px",
-            cursor: "pointer",
-            fontWeight: "bold",
-          }}
-        >
-          🛒 Ir al carrito
-        </button>
       </div>
 
-      {/* 🔍 Buscador */}
       <div style={{ marginBottom: "30px", textAlign: "center" }}>
         <input
           type="text"
@@ -76,7 +70,6 @@ const Catalogo = () => {
         />
       </div>
 
-      {/* 🖼️ Tarjetas */}
       <div
         className="catalogo-grid"
         style={{
@@ -89,12 +82,35 @@ const Catalogo = () => {
           <p>No se encontraron libros.</p>
         ) : (
           librosFiltrados.map((libro) => (
-            <LibroCard key={libro.id} libro={libro} />
+            <LibroCard
+              key={libro.id}
+              libro={libro}
+              onSeleccionar={() => setLibroSeleccionado(libro)}
+            />
           ))
         )}
       </div>
 
-      {/* 🧾 CRUD debajo del catálogo */}
+      {libroSeleccionado && (
+        <div style={{ marginTop: "40px" }}>
+          <DetalleLibro libro={libroSeleccionado} />
+          <button
+            onClick={() => setLibroSeleccionado(null)}
+            style={{
+              marginTop: "10px",
+              backgroundColor: "#dc2626",
+              color: "#fff",
+              border: "none",
+              padding: "10px 16px",
+              borderRadius: "6px",
+              cursor: "pointer",
+            }}
+          >
+            🔙 Cerrar detalle
+          </button>
+        </div>
+      )}
+
       <div style={{ marginTop: "60px" }}>
         <h2 style={{ fontSize: "22px", marginBottom: "20px" }}>🛠️ Gestión de Libros</h2>
         <LibroForm

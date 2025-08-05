@@ -7,6 +7,13 @@ import './index.css';
 import DetalleLibro from './components/DetalleLibro';
 import ContenidoLibro from "./components/ContenidoLibro";
 import { CarritoProvider } from './context/CarritoContext';
+import Login from "./components/Login";
+import Home from "./components/Home"; // Este será tu catálogo
+
+
+
+
+
 
 function App() {
   return (
@@ -17,6 +24,12 @@ function App() {
           <Route path="/carrito" element={<Carrito />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/detalle/:id" element={<ContenidoLibro />} />
+          <Route path="/login" element={<Login />} /> {/* ✅ Agrega esta ruta */}
+          <Route path="/home" element={<Home />} />
+          
+          
+          
+          
           
 
         </Routes>
